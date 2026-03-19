@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S+ — Sheriklar So'rovnomasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #111640;
+            --bg-card: #161b4a;
+            --bg-input: #1c2255;
+            --border: #2a3070;
+            --border-focus: #00e5a0;
+            --accent: #00c978;
+            --accent-light: #00e5a0;
+            --accent-glow: rgba(0, 201, 120, 0.12);
+            --cyan: #00e5ff;
+            --blue: #6c7bff;
+            --pink: #ff4081;
+            --yellow: #ffd740;
+            --text-primary: #e8eaff;
+            --text-secondary: #8890b5;
+            --text-muted: #5a6190;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,201,120,0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -300px;
+            left: -200px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(108,123,255,0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            animation: fadeDown 0.8s ease;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            box-shadow: 0 4px 20px rgba(0,201,120,0.25);
+        }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(24px, 5vw, 32px);
+            font-weight: 700;
+            margin: 20px 0 12px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            max-width: 540px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        .header p em {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .section {
+            margin-bottom: 36px;
+            animation: fadeUp 0.6s ease both;
+        }
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.15s; }
+        .section:nth-child(4) { animation-delay: 0.2s; }
+        .section:nth-child(5) { animation-delay: 0.25s; }
+        .section:nth-child(6) { animation-delay: 0.3s; }
+        .section:nth-child(7) { animation-delay: 0.35s; }
+        .section:nth-child(8) { animation-delay: 0.4s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--accent-glow);
+            border: 1px solid rgba(0,201,120,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent-light);
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .section-title-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .question {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: var(--transition);
+        }
+        .question:hover {
+            border-color: rgba(0,201,120,0.25);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+        }
+
+        .q-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+            margin-right: 10px;
+            flex-shrink: 0;
+            vertical-align: middle;
+        }
+
+        .q-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: inline;
+        }
+
+        .q-sublabel {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            margin-bottom: 14px;
+            padding-left: 36px;
+        }
+
+        .input-text, .input-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            transition: var(--transition);
+            outline: none;
+        }
+        .input-text:focus, .input-textarea:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .input-text::placeholder, .input-textarea::placeholder {
+            color: var(--text-muted);
+        }
+        .input-textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .option-btn {
+            position: relative;
+        }
+        .option-btn input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .option-btn label {
+            display: inline-block;
+            padding: 10px 18px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+        .option-btn label:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+            background: rgba(0,201,120,0.06);
+        }
+        .option-btn input:checked + label {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 2px 12px rgba(0,201,120,0.25);
+        }
+
+        .notes-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-top: 12px;
+            margin-bottom: 36px;
+        }
+        .notes-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--accent-light);
+            border: none;
+            background: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .notes-toggle::before {
+            content: '+';
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .notes-content {
+            display: none;
+            margin-top: 16px;
+        }
+        .notes-content.active {
+            display: block;
+        }
+
+        .validation-note {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .submit-area {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, var(--accent), #00a366);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 24px rgba(0,201,120,0.25);
+            letter-spacing: 0.5px;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0,201,120,0.35);
+        }
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .footer p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        .footer p em {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .success-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10,14,39,0.95);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .success-overlay.active {
+            display: flex;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #00e676);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+        .success-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        .success-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 24px 16px 40px; }
+            .question { padding: 18px; }
+            .options { gap: 8px; }
+            .option-btn label { padding: 8px 14px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon">S+</div>
+        </div>
+        <div class="logo-text">Student Discount Platform</div>
+        <h1>Customer Development — Sheriklar So'rovnomasi</h1>
+        <p>Ushbu so'rovnoma S+ platformasini ishlab chiqish uchun biznes sheriklar ehtiyojlarini o'rganishga qaratilgan.<br>
+        <em>Данный опросник направлен на изучение потребностей бизнес-партнёров для разработки платформы S+.</em></p>
+    </div>
+
+    <form id="surveyForm">
+
+    <!-- SECTION 1 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-number">1</div>
+            <div>
+                <div class="section-title">Umumiy ma'lumotlar</div>
+                <div class="section-title-sub">Общая информация</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">1</span><span class="q-label">Biznes / brendingiz nomi</span>
+            <div class="q-sublabel">Название бизнеса / бренда</div>
+            <input type="text" class="input-text" placeholder="Masalan: Chopar Pizza">
+        </div>
+
+        <div class="question">
+            <span class="q-number">2</span><span class="q-label">Egasi ismi va familiyasi</span>
+            <div class="q-sublabel">Имя и фамилия владельца</div>
+            <input type="text" class="input-text" placeholder="">
+        </div>
+
+        <div class="question">
+            <span class="q-number">3</span><span class="q-label">Telefon raqami</span>
+            <div class="q-sublabel">Номер телефона</div>
+            <input type="text" class="input-text" placeholder="+998">
+        </div>
+
+        <div class="question">
+            <span class="q-number">4</span><span class="q-label">Manzil (shahar, tuman)</span>
+            <div class="q-sublabel">Адрес (город, район)</div>
+            <input type="text" class="input-text" placeholder="Masalan: Toshkent, Chilonzor">
+        </div>
+
+        <div class="question">
+            <span class="q-number">5</span><span class="q-label">Biznes turi</span>
+            <div class="q-sublabel">Тип бизнеса</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q5" id="q5a"><label for="q5a">Kafe / restoran</label></div>
+                <div class="option-btn"><input type="radio" name="q5" id="q5b"><label for="q5b">Do'kon / Магазин</label></div>
+                <div class="option-btn"><input type="radio" name="q5" id="q5c"><label for="q5c">Kiyim do'koni / Одежда</label></div>
+                <div class="option-btn"><input type="radio" name="q5" id="q5d"><label for="q5d">Xizmat / Сервис</label></div>
+                <div class="option-btn"><input type="radio" name="q5" id="q5e"><label for="q5e">Onlayn biznes</label></div>
+                <div class="option-btn"><input type="radio" name="q5" id="q5f"><label for="q5f">Boshqa / Другое</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">6</span><span class="q-label">Narx segmentingiz qanday?</span>
+            <div class="q-sublabel">К какому ценовому сегменту относитесь?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q6s" id="q6sa"><label for="q6sa">Arzon / Бюджет</label></div>
+                <div class="option-btn"><input type="radio" name="q6s" id="q6sb"><label for="q6sb">O'rta / Средний</label></div>
+                <div class="option-btn"><input type="radio" name="q6s" id="q6sc"><label for="q6sc">Premium</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">7</span><span class="q-label">Qancha vaqtdan beri ishlayapsiz?</span>
+            <div class="q-sublabel">Сколько лет вы в бизнесе?</div>
+            <input type="text" class="input-text" placeholder="Masalan: 2 yil">
+        </div>
+
+        <div class="question">
+            <span class="q-number">8</span><span class="q-label">Instagram / Telegram / Veb-sayt</span>
+            <div class="q-sublabel">Соцсети / сайт (если есть)</div>
+            <input type="text" class="input-text" placeholder="@username yoki havola">
+        </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-number">2</div>
+            <div>
+                <div class="section-title">Mijozlar va maqsadli auditoriya</div>
+                <div class="section-title-sub">Клиенты и целевая аудитория</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">9</span><span class="q-label">Asosiy mijozlaringiz kim?</span>
+            <div class="q-sublabel">Кто ваши основные клиенты?</div>
+            <div class="options">
+                <div class="option-btn"><input type="checkbox" id="q8a"><label for="q8a">Talabalar / Студенты</label></div>
+                <div class="option-btn"><input type="checkbox" id="q8b"><label for="q8b">Yoshlar (18-30)</label></div>
+                <div class="option-btn"><input type="checkbox" id="q8c"><label for="q8c">Oilalar / Семьи</label></div>
+                <div class="option-btn"><input type="checkbox" id="q8d"><label for="q8d">Barcha / Все</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">10</span><span class="q-label">Talabalar sizning mijozlaringizning qancha foizini tashkil qiladi?</span>
+            <div class="q-sublabel">Какой процент клиентов — студенты?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q9" id="q9a"><label for="q9a">10% dan kam</label></div>
+                <div class="option-btn"><input type="radio" name="q9" id="q9b"><label for="q9b">10-30%</label></div>
+                <div class="option-btn"><input type="radio" name="q9" id="q9c"><label for="q9c">30-50%</label></div>
+                <div class="option-btn"><input type="radio" name="q9" id="q9d"><label for="q9d">50% dan ko'p</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">11</span><span class="q-label">Talabalarni ko'proq jalb qilmoqchimisiz?</span>
+            <div class="q-sublabel">Хотели бы привлечь больше студентов?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q10" id="q10a"><label for="q10a">Ha, albatta / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q10" id="q10b"><label for="q10b">Balki / Возможно</label></div>
+                <div class="option-btn"><input type="radio" name="q10" id="q10c"><label for="q10c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">12</span><span class="q-label">Hozirda mijozlarni qanday jalb qilasiz?</span>
+            <div class="q-sublabel">Как сейчас привлекаете клиентов?</div>
+            <div class="options">
+                <div class="option-btn"><input type="checkbox" id="q11a"><label for="q11a">Instagram reklama</label></div>
+                <div class="option-btn"><input type="checkbox" id="q11b"><label for="q11b">Telegram</label></div>
+                <div class="option-btn"><input type="checkbox" id="q11c"><label for="q11c">Blogerlar / Блогеры</label></div>
+                <div class="option-btn"><input type="checkbox" id="q11d"><label for="q11d">Og'zaki / Сарафан</label></div>
+                <div class="option-btn"><input type="checkbox" id="q11e"><label for="q11e">Boshqa / Другое</label></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-number">3</div>
+            <div>
+                <div class="section-title">Chegirmalar va aksiyalar</div>
+                <div class="section-title-sub">Скидки и акции</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">13</span><span class="q-label">Hozirda chegirmalar taklif qilasizmi?</span>
+            <div class="q-sublabel">Предлагаете ли вы сейчас скидки?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q12" id="q12a"><label for="q12a">Ha, doimiy / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q12" id="q12b"><label for="q12b">Ba'zan / Иногда</label></div>
+                <div class="option-btn"><input type="radio" name="q12" id="q12c"><label for="q12c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">14</span><span class="q-label">Talabalar uchun maxsus 5-10% chegirma berish — bu sizga qulaylanmi?</span>
+            <div class="q-sublabel">Готовы ли предоставить 5-10% скидку для студентов?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q13" id="q13a"><label for="q13a">Ha / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q13" id="q13b"><label for="q13b">O'ylab ko'raman / Подумаю</label></div>
+                <div class="option-btn"><input type="radio" name="q13" id="q13c"><label for="q13c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">15</span><span class="q-label">Chegirma evaziga ko'proq mijoz kelsa — bu sizga foydalimi?</span>
+            <div class="q-sublabel">Выгодно ли привлечение клиентов через скидку?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q14" id="q14a"><label for="q14a">Ha, albatta / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q14" id="q14b"><label for="q14b">Balki / Возможно</label></div>
+                <div class="option-btn"><input type="radio" name="q14" id="q14c"><label for="q14c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-number">4</div>
+            <div>
+                <div class="section-title">S+ platformasi haqida</div>
+                <div class="section-title-sub">О платформе S+</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">16</span><span class="q-label">S+ ilovasi orqali talabalar sizni topishlari — bu sizga qiziqmi?</span>
+            <div class="q-sublabel">Интересно ли, если студенты найдут вас через приложение S+?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q15" id="q15a"><label for="q15a">Ha, juda / Да, очень</label></div>
+                <div class="option-btn"><input type="radio" name="q15" id="q15b"><label for="q15b">Balki / Возможно</label></div>
+                <div class="option-btn"><input type="radio" name="q15" id="q15c"><label for="q15c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">17</span><span class="q-label">Platformada qanday funksiyalar sizga muhim?</span>
+            <div class="q-sublabel">Какие функции платформы важны?</div>
+            <div class="options">
+                <div class="option-btn"><input type="checkbox" id="q16a"><label for="q16a">Statistika / Аналитика</label></div>
+                <div class="option-btn"><input type="checkbox" id="q16b"><label for="q16b">QR to'lov tizimi</label></div>
+                <div class="option-btn"><input type="checkbox" id="q16c"><label for="q16c">Reklama / Продвижение</label></div>
+                <div class="option-btn"><input type="checkbox" id="q16d"><label for="q16d">Mijozlar bilan chat</label></div>
+                <div class="option-btn"><input type="checkbox" id="q16e"><label for="q16e">Xaritada ko'rinish / Карта</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">18</span><span class="q-label">Face ID orqali tasdiqlash — bu sizga ishonch beradimi?</span>
+            <div class="q-sublabel">Даёт ли уверенность проверка через Face ID?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q17" id="q17a"><label for="q17a">Ha / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q17" id="q17b"><label for="q17b">Bilmayman / Не знаю</label></div>
+                <div class="option-btn"><input type="radio" name="q17" id="q17c"><label for="q17c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">19</span><span class="q-label">Har bir tranzaksiya haqida hisobot olish — bu sizga foydali bo'ladimi?</span>
+            <div class="q-sublabel">Полезны ли отчёты по каждой транзакции?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q18" id="q18a"><label for="q18a">Ha / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q18" id="q18b"><label for="q18b">Balki / Возможно</label></div>
+                <div class="option-btn"><input type="radio" name="q18" id="q18c"><label for="q18c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-number">5</div>
+            <div>
+                <div class="section-title">To'lov va komissiya</div>
+                <div class="section-title-sub">Оплата и комиссия</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">20</span><span class="q-label">Qaysi model sizga qulayroq?</span>
+            <div class="q-sublabel">Какая модель оплаты удобнее?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q19" id="q19a"><label for="q19a">Oylik to'lov / Ежемесячно</label></div>
+                <div class="option-btn"><input type="radio" name="q19" id="q19b"><label for="q19b">Har sotuvdan % / За продажу</label></div>
+                <div class="option-btn"><input type="radio" name="q19" id="q19c"><label for="q19c">Bepul / Бесплатно</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">21</span><span class="q-label">Agar har sotuvdan foiz bo'lsa — necha foiz maqbul?</span>
+            <div class="q-sublabel">Если комиссия за продажу — какой процент приемлем?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q20" id="q20a"><label for="q20a">3%</label></div>
+                <div class="option-btn"><input type="radio" name="q20" id="q20b"><label for="q20b">5%</label></div>
+                <div class="option-btn"><input type="radio" name="q20" id="q20c"><label for="q20c">7%</label></div>
+                <div class="option-btn"><input type="radio" name="q20" id="q20d"><label for="q20d">To'lamayman / Не буду</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">22</span><span class="q-label">Platformada talabalar auditoriyasiga maqsadli reklama joylashtirasizmi?</span>
+            <div class="q-sublabel">Готовы ли размещать рекламу для студенческой аудитории?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q21" id="q21a"><label for="q21a">Ha / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q21" id="q21b"><label for="q21b">Balki / Возможно</label></div>
+                <div class="option-btn"><input type="radio" name="q21" id="q21c"><label for="q21c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-number">6</div>
+            <div>
+                <div class="section-title">Muammolar va ehtiyojlar</div>
+                <div class="section-title-sub">Проблемы и потребности</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">23</span><span class="q-label">Biznesingizda eng katta qiyinchilik nima?</span>
+            <div class="q-sublabel">Главные трудности в вашем бизнесе?</div>
+            <div class="options">
+                <div class="option-btn"><input type="checkbox" id="q22a"><label for="q22a">Mijozlar topish / Клиенты</label></div>
+                <div class="option-btn"><input type="checkbox" id="q22b"><label for="q22b">Raqobat / Конкуренция</label></div>
+                <div class="option-btn"><input type="checkbox" id="q22c"><label for="q22c">Marketing / Маркетинг</label></div>
+                <div class="option-btn"><input type="checkbox" id="q22d"><label for="q22d">Narxlar / Цены</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">24</span><span class="q-label">Takroriy xarid qiluvchi mijozlar ko'pmi?</span>
+            <div class="q-sublabel">Много ли повторных покупателей?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q23" id="q23a"><label for="q23a">Ha, ko'p / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q23" id="q23b"><label for="q23b">O'rtacha / Средне</label></div>
+                <div class="option-btn"><input type="radio" name="q23" id="q23c"><label for="q23c">Kam / Мало</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">25</span><span class="q-label">Sodiqlik dasturi (loyalty) hozirda bormi?</span>
+            <div class="q-sublabel">Есть ли сейчас программа лояльности?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q24" id="q24a"><label for="q24a">Ha / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q24" id="q24b"><label for="q24b">Yo'q / Нет</label></div>
+                <div class="option-btn"><input type="radio" name="q24" id="q24c"><label for="q24c">Rejalashtirmoqdaman / Планирую</label></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-number">7</div>
+            <div>
+                <div class="section-title">Texnologiya va tayyorlik</div>
+                <div class="section-title-sub">Технологии и готовность</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">26</span><span class="q-label">Hozirda qanday dasturlar ishlatayapsiz?</span>
+            <div class="q-sublabel">Какие программы используете?</div>
+            <div class="options">
+                <div class="option-btn"><input type="checkbox" id="q25a"><label for="q25a">1C</label></div>
+                <div class="option-btn"><input type="checkbox" id="q25b"><label for="q25b">Excel</label></div>
+                <div class="option-btn"><input type="checkbox" id="q25c"><label for="q25c">POS tizimi</label></div>
+                <div class="option-btn"><input type="checkbox" id="q25d"><label for="q25d">Hech narsa / Ничего</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">27</span><span class="q-label">S+ tizimini kassada o'rnatishga tayyormisiz?</span>
+            <div class="q-sublabel">Готовы ли установить S+ на кассе?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q26" id="q26a"><label for="q26a">Ha / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q26" id="q26b"><label for="q26b">O'ylab ko'raman / Подумаю</label></div>
+                <div class="option-btn"><input type="radio" name="q26" id="q26c"><label for="q26c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">28</span><span class="q-label">Qanday yordamga muhtojsiz?</span>
+            <div class="q-sublabel">Какая поддержка нужна?</div>
+            <div class="options">
+                <div class="option-btn"><input type="checkbox" id="q27a"><label for="q27a">O'rgatish / Обучение</label></div>
+                <div class="option-btn"><input type="checkbox" id="q27b"><label for="q27b">Texnik yordam / Техподдержка</label></div>
+                <div class="option-btn"><input type="checkbox" id="q27c"><label for="q27c">Marketing / Маркетинг</label></div>
+                <div class="option-btn"><input type="checkbox" id="q27d"><label for="q27d">Kontent / Контент</label></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 8 -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-number">8</div>
+            <div>
+                <div class="section-title">Qo'shimcha</div>
+                <div class="section-title-sub">Дополнительно</div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">29</span><span class="q-label">Yana biror taklifingiz yoki savolingiz bormi?</span>
+            <div class="q-sublabel">Есть ли дополнительные предложения или вопросы?</div>
+            <textarea class="input-textarea" placeholder="Fikringizni yozing..."></textarea>
+        </div>
+
+        <div class="question">
+            <span class="q-number">30</span><span class="q-label">Biz bilan hamkorlik qilishga qiziqasizmi?</span>
+            <div class="q-sublabel">Интересно ли сотрудничество?</div>
+            <div class="options">
+                <div class="option-btn"><input type="radio" name="q29" id="q29a"><label for="q29a">Ha / Да</label></div>
+                <div class="option-btn"><input type="radio" name="q29" id="q29b"><label for="q29b">O'ylab ko'raman / Подумаю</label></div>
+                <div class="option-btn"><input type="radio" name="q29" id="q29c"><label for="q29c">Yo'q / Нет</label></div>
+            </div>
+        </div>
+
+        <div class="question">
+            <span class="q-number">31</span><span class="q-label">Aloqa uchun qulay vaqt va usul</span>
+            <div class="q-sublabel">Удобное время и способ связи</div>
+            <input type="text" class="input-text" placeholder="@username yoki telefon raqam">
+        </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="notes-section">
+        <button type="button" class="notes-toggle" onclick="this.nextElementSibling.classList.toggle('active')">Qo'shimcha izohlar / Дополнительные заметки</button>
+        <div class="notes-content">
+            <textarea class="input-textarea" placeholder="Qo'shimcha izohlaringiz..."></textarea>
+        </div>
+    </div>
+
+    <div class="validation-note">Barcha savollarga javob bering / Ответьте на все вопросы</div>
+
+    <div class="submit-area">
+        <button type="button" class="submit-btn" onclick="submitForm()">
+            Yuborish / Отправить
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+    </div>
+
+    </form>
+
+    <div class="footer">
+        <p>Vaqtingiz uchun rahmat! / Спасибо за ваше время!</p>
+        <p><em>Barcha javoblar maxfiy saqlanadi / Все ответы конфиденциальны</em></p>
+    </div>
+</div>
+
+<div class="success-overlay" id="successOverlay">
+    <div class="success-icon">✓</div>
+    <div class="success-text">Javoblar saqlandi!</div>
+    <div class="success-sub">Ответы сохранены!</div>
+</div>
+
+<script>
+const BOT_TOKEN = '7816305498:AAGCGsaFMc_gG4FkdoJH9hjtLJfIBPBcNsg';
+const CHAT_ID = '-1002492360300';
+
+function collectAnswers() {
+    const answers = {};
+    const questions = document.querySelectorAll('.question');
+
+    questions.forEach(q => {
+        const numEl = q.querySelector('.q-number');
+        const labelEl = q.querySelector('.q-label');
+        if (!numEl || !labelEl) return;
+
+        const num = numEl.textContent.trim();
+        const label = labelEl.textContent.trim();
+        let answer = '';
+
+        const textInput = q.querySelector('.input-text');
+        if (textInput) {
+            answer = textInput.value.trim();
+        }
+
+        const textarea = q.querySelector('.input-textarea');
+        if (textarea) {
+            answer = textarea.value.trim();
+        }
+
+        const checkedRadio = q.querySelector('input[type="radio"]:checked');
+        if (checkedRadio) {
+            answer = checkedRadio.nextElementSibling.textContent.trim();
+        }
+
+        const checkedBoxes = q.querySelectorAll('input[type="checkbox"]:checked');
+        if (checkedBoxes.length > 0) {
+            answer = Array.from(checkedBoxes).map(cb => cb.nextElementSibling.textContent.trim()).join(', ');
+        }
+
+        answers[num] = { label, answer: answer || '—' };
+    });
+
+    const notesArea = document.querySelector('.notes-content .input-textarea');
+    if (notesArea && notesArea.value.trim()) {
+        answers['notes'] = { label: 'Qo\'shimcha izohlar', answer: notesArea.value.trim() };
+    }
+
+    return answers;
+}
+
+function formatMessage(answers) {
+    let msg = '🤝 <b>S+ Sherik CustDev</b>\n';
+    msg += '━━━━━━━━━━━━━━━━━━\n\n';
+
+    for (const [key, val] of Object.entries(answers)) {
+        if (key === 'notes') {
+            msg += `\n📝 <b>${val.label}:</b>\n${val.answer}\n`;
+        } else {
+            msg += `<b>${key}. ${val.label}</b>\n➤ ${val.answer}\n\n`;
+        }
+    }
+
+    msg += '━━━━━━━━━━━━━━━━━━\n';
+    msg += `🕐 ${new Date().toLocaleString('uz-UZ', { timeZone: 'Asia/Tashkent' })}`;
+
+    return msg;
+}
+
+async function submitForm() {
+    const btn = document.querySelector('.submit-btn');
+    const originalText = btn.innerHTML;
+
+    btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="spinner"><circle cx="12" cy="12" r="10" stroke-opacity="0.3"/><path d="M12 2a10 10 0 0 1 10 10"/></svg> Yuborilmoqda...`;
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    try {
+        const answers = collectAnswers();
+        const message = formatMessage(answers);
+
+        const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: message,
+                parse_mode: 'HTML'
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.ok) {
+            document.getElementById('successOverlay').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('successOverlay').classList.remove('active');
+            }, 3500);
+        } else {
+            throw new Error(data.description || 'Telegram API error');
+        }
+    } catch (err) {
+        console.error('Submit error:', err);
+        const overlay = document.getElementById('successOverlay');
+        overlay.querySelector('.success-icon').textContent = '✕';
+        overlay.querySelector('.success-icon').style.background = 'linear-gradient(135deg, #ff4081, #f44336)';
+        overlay.querySelector('.success-text').textContent = 'Xatolik yuz berdi!';
+        overlay.querySelector('.success-sub').textContent = 'Iltimos, qaytadan urinib ko\'ring';
+        overlay.classList.add('active');
+        setTimeout(() => {
+            overlay.classList.remove('active');
+            overlay.querySelector('.success-icon').textContent = '✓';
+            overlay.querySelector('.success-icon').style.background = 'linear-gradient(135deg, #00c978, #00e676)';
+            overlay.querySelector('.success-text').textContent = 'Javoblar saqlandi!';
+            overlay.querySelector('.success-sub').textContent = 'Ответы сохранены!';
+        }, 3500);
+    } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+    }
+}
+</script>
+
+<style>
+.spinner { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+
+</body>
+</html>
